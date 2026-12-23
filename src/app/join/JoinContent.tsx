@@ -121,7 +121,6 @@ export default function JoinContent() {
             <h2 className="heading-lg">Monthly Donation</h2>
             <p className={styles.pricingSubtext}>
               80% of every dollar goes directly to the causes your community votes for.
-              Donations are fully tax-deductible.
             </p>
           </motion.div>
 

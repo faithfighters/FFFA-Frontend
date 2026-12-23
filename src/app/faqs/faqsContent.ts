@@ -24,7 +24,6 @@ export const FAQS_DEFAULTS: FaqsPageContent = {
     subtitle: 'Find answers to the most common questions about donations, membership, and our platform.',
     faqs: [
         { category: 'Donations', q: 'How are donations used?', a: 'Donations directly support faith-based initiatives, community outreach programs, and charitable causes voted on by our members. 80% of all subscription revenue goes directly to causes, and 20% supports platform operations.' },
-        { category: 'Donations', q: 'Are my donations tax-deductible?', a: 'Yes. All donations made to Faith Fighters For America are fully tax-deductible as allowed by law. You will receive an official tax receipt via email immediately after your donation.' },
         { category: 'Donations', q: 'Can I set up recurring gifts?', a: 'Yes. You can set up monthly, quarterly, or annual recurring donation options when selecting your membership plan.' },
         { category: 'Donations', q: 'Can I make a memorial donation?', a: 'Yes. We accept donations made in honor or memory of loved ones. Please contact us at info@faithfightersforamerica.com for arrangements.' },
         { category: 'Donations', q: 'What payment methods are accepted?', a: 'We accept credit and debit cards, PayPal, and secure online transfers via Stripe.' },
@@ -36,9 +35,7 @@ export const FAQS_DEFAULTS: FaqsPageContent = {
         { category: 'Store', q: 'What products are available?', a: 'Our store will feature apparel, accessories, and faith-inspired items. Products are launching soon — subscribe to our newsletter for alerts.' },
         { category: 'Store', q: 'What is the return policy?', a: 'We offer a 14-day return window for unused items in their original condition.' },
         { category: 'Store', q: 'Do you ship internationally?', a: 'We currently ship within the United States only.' },
-        { category: 'Store', q: 'Are store purchases tax-deductible?', a: 'No. Store purchases are not tax-deductible. Only direct donations qualify for tax deductions.' },
         { category: 'Tax & Receipts', q: 'Is FFFA a registered nonprofit?', a: 'Yes. Faith Fighters For America is registered as a nonprofit organization under U.S. law.' },
-        { category: 'Tax & Receipts', q: 'When will I receive my tax receipt?', a: 'Official tax receipts are emailed immediately after each donation.' },
         { category: 'Tax & Receipts', q: 'Can I get an annual donation statement?', a: 'Yes. Annual statements are available upon request. Contact our finance department at info@faithfightersforamerica.com.' },
         { category: 'Contact & Support', q: 'How can I contact you?', a: 'You can reach us via our online contact form or by emailing contact@faithfightersforamerica.org. We respond within 24–48 business hours.' },
         { category: 'Contact & Support', q: 'How do I volunteer?', a: 'Visit our Volunteer page to explore opportunities and submit your application. A coordinator will reach out to connect you.' },
