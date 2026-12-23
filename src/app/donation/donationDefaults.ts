@@ -43,7 +43,7 @@ export const DONATION_DEFAULTS: DonationPageContent = {
         { value: '500', label: 'Rebuild fund' },
     ],
     causeOptionsCsv: "Where it's needed most, Disaster Relief, Youth Programs, Medical Relief, Food Security, Housing",
-    secureNoteText: "Secure checkout via Stripe. You'll receive a tax-deductible receipt and a link to follow your mission.",
+    secureNoteText: "Secure checkout via Stripe.",
     benefits: [
         { title: 'Tracked to the dollar', text: 'Follow your gift to the exact mission it funds.' },
         { title: 'Boots on the ground', text: '963 missions delivered by real volunteers.' },
