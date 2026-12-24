@@ -6,52 +6,18 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import styles from './DashboardLayout.module.css';
 
-import {
-    LayoutDashboard,
-    Grid,
-    Video,
-    Trophy,
-    Activity,
-    CreditCard,
-    User,
-    LogOut,
-    Search,
-    ChevronDown,
-    ArrowLeft,
-    Calendar,
-    Menu,
-    Home,
-    Flame,
-    Compass,
-    HeartHandshake,
-    PlayCircle,
-    ShoppingBag,
-    Users,
-    Mail,
-} from 'lucide-react';
-
-const bottomNavItems = [
-    { label: 'Home', href: '/dashboard', icon: <Home size={20} /> },
-    { label: 'Shop', href: 'https://shop.faithfightersforamerica.com/', icon: <ShoppingBag size={20} />, external: true },
-    { label: 'Explore', href: '/dashboard/campaigns?playLatest=true', icon: <Compass size={20} /> },
-    { label: 'Leaderboard', href: '/dashboard/leaderboard', icon: <Activity size={20} /> },
-    { label: 'Profile', href: '/dashboard/profile', icon: <User size={20} /> },
-];
+import { Video, User, LogOut, ChevronDown, ArrowLeft, Calendar, Menu, HeartHandshake, PlayCircle, Users, Mail } from 'lucide-react';
 import NotificationBell from '@/components/shared/NotificationBell';
-import TestimonialImpactPopup from '@/components/shared/TestimonialImpactPopup';
 import { haptics } from '@/lib/haptics';
 
 const navItems = [
-    { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard size={20} /> },
-    { label: 'All Campaigns', href: '/dashboard/campaigns', icon: <Grid size={20} /> },
-    { label: 'Activities', href: '/dashboard/activities', icon: <Trophy size={20} /> },
-    { label: 'Leaderboard', href: '/dashboard/leaderboard', icon: <Activity size={20} /> },
-    { label: 'Submit Video', href: '/dashboard/submit', icon: <Video size={20} /> },
     { label: 'My Requests', href: '/dashboard/requests', icon: <HeartHandshake size={20} /> },
+    { label: 'Submit Video', href: '/dashboard/submit', icon: <Video size={20} /> },
     { label: 'Testimonial Videos', href: '/dashboard/testimonials', icon: <PlayCircle size={20} /> },
-    { label: 'Plans & Votes', href: '/dashboard/subscription', icon: <CreditCard size={20} /> },
     { label: 'Events', href: '/dashboard/events', icon: <Calendar size={20} /> },
 ];
+
+const bottomNavItems = [...navItems.slice(0, 2), navItems[3], { label: 'Profile', href: '/dashboard/profile', icon: <User size={20} /> }];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     const { user, isLoading: loading, logout, isAdmin } = useAuth();
@@ -59,17 +25,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const pathname = usePathname();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
-    const [searchValue, setSearchValue] = useState('');
     const userMenuRef = useRef<HTMLDivElement>(null);
-    const votesRemaining = user ? (user.votesRemaining ?? 0) + (user.boosterVotesRemaining ?? 0) : 0;
-
-    const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter' && searchValue.trim()) {
-            router.push(`/dashboard/campaigns?q=${encodeURIComponent(searchValue.trim())}`);
-            setSearchValue('');
-        }
-    };
-
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
             if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
@@ -80,24 +36,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Paths a "need help" recipient can access before purchasing a membership.
-    // Requests/testimonial pages track the recipient's own help request, so they
-    // stay reachable regardless of subscription status — gating them would block
-    // the exact population this feature serves.
-    const PAYWALL_EXEMPT_PATHS = ['/dashboard', '/dashboard/submit', '/dashboard/profile', '/dashboard/subscription'];
-    const isPaywallExempt = PAYWALL_EXEMPT_PATHS.includes(pathname) || pathname.startsWith('/dashboard/requests') || pathname.startsWith('/dashboard/impact');
-    const isPaywalled = !!user
-        && user.userType === 'recipient'
-        && !user.plan
-        && !isPaywallExempt;
-
     useEffect(() => {
-        if (!loading && !user) {
-            router.replace('/login');
-        } else if (!loading && isPaywalled) {
-            router.replace('/join');
-        }
-    }, [user, loading, isPaywalled, router]);
+        if (!loading && !user) router.replace('/login');
+    }, [user, loading, router]);
 
     useEffect(() => {
         setMobileOpen(false);
@@ -111,9 +52,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         );
     }
 
-    if (!user || isPaywalled) return null;
+    if (!user) return null;
 
-    const firstName = user.name?.split(' ')[0] || 'User';
     const sidebarNavItems = isAdmin
         ? [
             ...navItems,
@@ -124,18 +64,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     return (
         <div className={styles.adminContainer}>
-            <TestimonialImpactPopup />
-            {/* SVG Defs for gradients */}
-            <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }}>
-                <defs>
-                    <linearGradient id="flameGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stopColor="#E7421B" />
-                        <stop offset="50%" stopColor="#f97316" />
-                        <stop offset="100%" stopColor="#F8C38F" />
-                    </linearGradient>
-                </defs>
-            </svg>
-
             <div
                 className={`${styles.mobileOverlay} ${mobileOpen ? styles.overlayVisible : ''}`}
                 onClick={() => setMobileOpen(false)}
@@ -178,21 +106,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             <div className={styles.mainContent}>
                 <header className={styles.topbar}>
-                    <Link href="/dashboard" className={styles.headerLeft}>
+                    <Link href="/" className={styles.headerLeft}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/images/FFFA_logo_Horizontal.svg" alt="Faith Fighters logo" className={styles.headerLogo} />
                     </Link>
 
                     <div className={styles.topbarRight}>
-                        <div className={styles.headerVotesContainer}>
-                            <div className={styles.headerVotesFlameWrapper}>
-                                <Flame size={24} fill="url(#flameGradient)" stroke="none" className={styles.headerVotesFlame} />
-                            </div>
-                            <div className={styles.headerVotesTextContainer}>
-                                <span className={styles.headerVotesCount}>{votesRemaining !== null ? votesRemaining : 0}</span>
-                                <span className={styles.headerVotesLabel}>VOTES</span>
-                            </div>
-                        </div>
+                        <NotificationBell />
 
                         {/* Profile Wrapper - only visible on desktop screen */}
                         <div className={styles.userProfileWrapper} ref={userMenuRef}>
@@ -212,9 +132,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                                 </div>
                                 <div className={styles.userInfoContainer}>
                                     <span className={styles.userName}>{user.name || 'User'}</span>
-                                    <span className={styles.userPlanName}>
-                                        {user.plan === 'faith_fighter' ? 'Faith Fighter' : user.plan === 'faith_hero' ? 'Faith Hero' : user.plan === 'faith_builder' ? 'Faith Builder' : 'Free Plan'}
-                                    </span>
                                 </div>
                                 <ChevronDown size={14} className={styles.userDropdownChevron} />
                             </div>
@@ -256,8 +173,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {/* Mobile Bottom Navigation */}
             <nav className={styles.bottomNav}>
                 {bottomNavItems.map((item) => {
-                    const isActive = !item.external && (pathname === item.href ||
-                        (item.href !== '/dashboard' && pathname.startsWith(item.href)));
+                    const isActive = pathname === item.href || pathname.startsWith(item.href);
                     return (
                         <a
                             key={item.label}
@@ -266,11 +182,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             onClick={(e) => {
                                 e.preventDefault();
                                 haptics.select();
-                                if (item.external) {
-                                    window.location.href = item.href;
-                                } else {
-                                    router.push(item.href);
-                                }
+                                router.push(item.href);
                             }}
                             aria-label={item.label}
                         >

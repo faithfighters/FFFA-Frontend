@@ -213,7 +213,7 @@ export default function Header() {
           </Link>
           {!user && (
             <Link href="/login" className={styles.mobileLoginBtn} onClick={() => setIsMenuOpen(false)}>
-              Login / Join
+              Login
             </Link>
           )}
         </div>

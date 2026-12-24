@@ -19,7 +19,6 @@ export interface DonationPageContent {
     heroLead: string;
     amountLabel: string;
     amountOptions: DonationAmountOption[];
-    causeOptionsCsv: string;
     secureNoteText: string;
     benefits: DonationBenefit[];
     modalTitle: string;
@@ -33,7 +32,7 @@ export interface DonationPageContent {
 export const DONATION_DEFAULTS: DonationPageContent = {
     heroEyebrow: 'Give Today',
     heroTitle: 'Your gift, made visible',
-    heroLead: '100% transparent. Every dollar tracked to a mission you can follow from start to finish.',
+    heroLead: 'Give monthly or one time to support families, individuals and communities in need.',
     amountLabel: 'Choose an amount',
     amountOptions: [
         { value: '25', label: '1 family meal' },
@@ -42,10 +41,9 @@ export const DONATION_DEFAULTS: DonationPageContent = {
         { value: '250', label: 'Relief supplies' },
         { value: '500', label: 'Rebuild fund' },
     ],
-    causeOptionsCsv: "Where it's needed most, Disaster Relief, Youth Programs, Medical Relief, Food Security, Housing",
     secureNoteText: "Secure checkout via Stripe.",
     benefits: [
-        { title: 'Tracked to the dollar', text: 'Follow your gift to the exact mission it funds.' },
+        { title: 'Simple and secure', text: 'Give in a minute. No account needed.' },
         { title: 'Boots on the ground', text: '963 missions delivered by real volunteers.' },
     ],
     modalTitle: 'Donation Successful!',

@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
-import VideoPlayerModal from '@/components/shared/VideoPlayerModal';
+import { useState } from 'react';
 import PageBanner from '@/components/frontend/PageBanner';
 import { Video } from '@/lib/types';
 import { useSiteContent } from '@/hooks/useSiteContent';
@@ -60,17 +59,7 @@ export default function MediaContent({ videos }: MediaContentProps) {
     const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
     const featured = videos.find(v => v.isFeatured) ?? videos[0];
 
-    const playerVideos = useMemo(
-        () => videos.map((video) => ({
-            ...video,
-            createdAt: getVideoDate(video),
-        })),
-        [videos],
-    );
-
-    const selectedIndex = selectedVideoId
-        ? Math.max(0, playerVideos.findIndex((video) => video.id === selectedVideoId))
-        : 0;
+    const selected = videos.find((video) => video.id === selectedVideoId);
 
     const openVideo = (video: MediaVideo) => {
         if (!video.videoUrl) return;
@@ -154,12 +143,18 @@ export default function MediaContent({ videos }: MediaContentProps) {
                 </div>
             </section>
 
-            {selectedVideoId && (
-                <VideoPlayerModal
-                    videos={playerVideos}
-                    initialIndex={selectedIndex}
-                    onClose={() => setSelectedVideoId(null)}
-                />
+            {selected && (
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={selected.title}
+                    onClick={() => setSelectedVideoId(null)}
+                    onKeyDown={(e) => e.key === 'Escape' && setSelectedVideoId(null)}
+                    style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '16px', background: 'rgba(0,0,0,0.92)' }}
+                >
+                    <button type="button" autoFocus onClick={() => setSelectedVideoId(null)} style={{ background: 'none', border: 'none', color: '#fff', fontSize: '16px', cursor: 'pointer' }}>Close ✕</button>
+                    <video src={selected.videoUrl} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} style={{ maxWidth: '100%', maxHeight: '85vh' }} />
+                </div>
             )}
         </>
     );

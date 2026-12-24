@@ -7,7 +7,6 @@ import { motion, Variants } from 'framer-motion';
 import { Fraunces } from 'next/font/google';
 import { Sparkles, ArrowRight, Play, Star, ShieldCheck, HeartHandshake, BookOpen, ChevronRight, Users, Heart } from 'lucide-react';
 import Newsletter from '@/components/frontend/Newsletter';
-import { useAuth } from '@/context/AuthContext';
 import { useSiteContent } from '@/hooks/useSiteContent';
 import { HOME_DEFAULTS } from './homeContent';
 import { STORIES, STORY_IMG, PRODUCTS } from './homeData';
@@ -77,8 +76,7 @@ export default function Home() {
             setLightboxSrc(video);
         }
     };
-    const { user } = useAuth();
-    const campaignsHref = user ? '/dashboard/campaigns' : '/login';
+    const campaignsHref = '/donation';
     const content = useSiteContent('home', HOME_DEFAULTS);
 
     return (
@@ -100,13 +98,10 @@ export default function Home() {
                                 <motion.span className={styles.heroLineMission} variants={fadeInUp}>{content.heroTitleLine3}</motion.span>
                             </motion.h1>
 
-                            <motion.p className={styles.heroLead} variants={fadeInUp}>
+                            <motion.p className={styles.heroLead} variants={fadeInUp} style={{ whiteSpace: 'pre-line' }}>
                                 {content.heroLead}
                             </motion.p>
 
-                            <motion.div variants={fadeInUp} className={styles.heroTrust}>
-                                <span>{content.heroTrustText}</span>
-                            </motion.div>
                         </motion.div>
 
                         <motion.div className={styles.heroMedia} variants={fadeInRight} initial="hidden" animate="visible">
@@ -125,8 +120,11 @@ export default function Home() {
                     viewport={{ once: true }}
                     variants={fadeInUp}
                 >
-                    <Link href={user ? '/dashboard' : '/register?intent=donate'} className={styles.joinNowBigBtn}>
-                        {user ? 'Go to Dashboard' : content.joinNowLabel} <ArrowRight size={20} />
+                    <Link href="/donation" className={styles.joinNowBigBtn}>
+                        {content.joinNowLabel} <ArrowRight size={20} />
+                    </Link>
+                    <Link href="/donation?frequency=monthly" className={styles.giveMonthlyBtn}>
+                        {content.giveMonthlyLabel}
                     </Link>
                 </motion.div>
             </div>

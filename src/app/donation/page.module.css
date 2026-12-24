@@ -381,3 +381,8 @@
         padding: 20px;
     }
 }
+
+.freqToggle { display: flex; gap: 8px; margin-bottom: 20px; }
+.freqBtn { flex: 1; padding: 12px; border-radius: 50px; border: 1.5px solid rgba(255, 255, 255, 0.15); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.freqBtnActive { border-color: transparent; background: linear-gradient(135deg, #F8C38F 0%, #E7421B 100%); color: #fff; }
+.monthlyNote { margin: 0 0 20px; text-align: center; line-height: 1.5; }

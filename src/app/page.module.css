@@ -786,3 +786,5 @@
         font-size: 34px;
     }
 }
+
+.giveMonthlyBtn { display: flex; justify-content: center; margin-top: 12px; padding: 16px 24px; border-radius: 16px; border: 2px solid #E4531F; color: inherit; font-size: 18px; font-weight: 700; }

@@ -179,7 +179,7 @@ export default function LoginPage() {
 
                 <p className={styles.footer}>
                     {content.footerText}{' '}
-                    <Link href="/register" className={styles.footerLink}>{content.footerLinkLabel}</Link>
+                    <Link href="/register?intent=help" className={styles.footerLink}>{content.footerLinkLabel}</Link>
                 </p>
             </div>
 
