@@ -22,10 +22,10 @@ export interface HomeContent {
     heroTitleLine2: string;
     heroTitleLine3: string;
     heroLead: string;
-    heroTrustText: string;
     heroVideoCaption: string;
     heroVideoPoster: string;
     joinNowLabel: string;
+    giveMonthlyLabel: string;
     whatWeDoEyebrow: string;
     whatWeDoTitle: string;
     whatWeDo: HomeWhatWeDoItem[];
@@ -51,15 +51,15 @@ export const HOME_DEFAULTS: HomeContent = {
     heroTitleLine1: 'One Nation.',
     heroTitleLine2: 'One Spirit.',
     heroTitleLine3: 'One Mission.',
-    heroLead: 'A national movement of everyday Americans strengthening communities, restoring unity, and lifting up those in need through faith-driven action.',
-    heroTrustText: 'Join the Founding Members',
+    heroLead: 'For as little as $9.95 a month, or a one-time donation of any amount, you can help Faith Fighters for America support families, individuals and communities in need.\n\nTogether, we can put faith into action and make kindness visible.',
     heroVideoCaption: 'One Nation. One Mission. · 1:53',
     heroVideoPoster: '/images/video-thumbnail.png',
-    joinNowLabel: 'Join Now',
+    joinNowLabel: 'Give Today',
+    giveMonthlyLabel: 'Give Monthly – $9.95',
     whatWeDoEyebrow: '— What We Do',
     whatWeDoTitle: 'Faith in action, made visible',
     whatWeDo: [
-        { title: 'Transparent Giving', desc: 'Every dollar is tracked and every mission is shared, so you always see the difference you make.' },
+        { title: 'Transparent Giving', desc: 'Missions are shared openly, so you can see the difference your gift makes.' },
         { title: 'Community Action', desc: 'Boots-on-the-ground missions — food drives, shelter support, disaster relief — in neighborhoods nationwide.' },
         { title: 'Stories of Impact', desc: 'Real testimonies from the people you help, turning generosity into a story that inspires us all.' },
     ],

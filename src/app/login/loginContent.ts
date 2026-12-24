@@ -14,7 +14,7 @@ export interface LoginPageContent {
 export const LOGIN_DEFAULTS: LoginPageContent = {
     heroEyebrow: 'Welcome Back',
     heroTitle: 'One Spirit. One Mission.',
-    heroLead: 'Sign in to track your giving, follow your missions, and stand with 10,000+ Americans.',
+    heroLead: 'Sign in to submit a request for help or check on one.',
     footerText: 'New to Faith Fighters?',
     footerLinkLabel: 'Create an account',
 };

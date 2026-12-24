@@ -204,13 +204,7 @@ export default function NotificationBell() {
           {/* Footer */}
           {notifications.length > 0 && (
             <div style={{ padding: '12px 20px', borderTop: '1px solid #f1f5f9', textAlign: 'center' }}>
-              <Link
-                href="/dashboard/activities"
-                onClick={() => setOpen(false)}
-                style={{ fontSize: '13px', color: '#dc2626', fontWeight: 600, textDecoration: 'none' }}
-              >
-                View all activity →
-              </Link>
+              
             </div>
           )}
         </div>

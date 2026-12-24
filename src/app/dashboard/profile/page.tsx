@@ -3,8 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
-import { PLAN_CONFIG, PlanKey } from '@/lib/types';
-import { Camera, CheckCircle2, ChevronRight, Trophy, CreditCard, Calendar, BarChart2, HelpCircle, LogOut, Users, Folder, Activity, Video } from 'lucide-react';
+import { Camera, CheckCircle2, ChevronRight, Calendar, LogOut, Video, HeartHandshake } from 'lucide-react';
 import { haptics } from '@/lib/haptics';
 import OtpInput from '@/components/shared/OtpInput';
 
@@ -37,13 +36,6 @@ export default function DashboardProfilePage() {
     if (!user) return null;
 
     const firstName = user.name?.split(' ')[0] || '';
-    const plan = user.plan ? PLAN_CONFIG[user.plan as PlanKey] : null;
-    const boosterRemaining = user.boosterVotesRemaining ?? 0;
-    const planVotesRemaining = user.votesRemaining ?? 0;
-    const votesTotal = user.votesTotal ?? 0;
-
-    const votesRemaining = planVotesRemaining + boosterRemaining;
-    const votesCast = Math.max(0, votesTotal - planVotesRemaining);
     const memberSince = user.joinedAt
         ? new Date(user.joinedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
         : '—';
@@ -135,13 +127,9 @@ export default function DashboardProfilePage() {
     };
 
     const menuItems = [
-        { icon: <Folder size={18} />, label: 'My Campaigns', href: '/dashboard/campaigns' },
-        { icon: <Activity size={18} />, label: 'Activity History', href: '/dashboard/activities' },
-        { icon: <Trophy size={18} />, label: 'Leaderboard', href: '/dashboard/leaderboard' },
+        { icon: <HeartHandshake size={18} />, label: 'My Requests', href: '/dashboard/requests' },
         { icon: <Video size={18} />, label: 'Submit Video', href: '/dashboard/submit' },
         { icon: <Calendar size={18} />, label: 'Events & Sponsors', href: '/dashboard/events' },
-        { icon: <CreditCard size={18} />, label: 'Payment Methods', href: '/dashboard/subscription' },
-        { icon: <HelpCircle size={18} />, label: 'Help & Support', href: '/dashboard/activities' },
     ];
 
     const LogoutButton = () => (
@@ -215,7 +203,7 @@ export default function DashboardProfilePage() {
             {/* Page header */}
             <div className="profile-title-section">
                 <h1 className="profile-title">Profile</h1>
-                <p className="profile-subtitle">Manage your personal details, security settings, and subscription plans.</p>
+                <p className="profile-subtitle">Manage your personal details, and security settings.</p>
             </div>
 
             <div className="profile-grid">
@@ -251,80 +239,14 @@ export default function DashboardProfilePage() {
                         <div style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff', marginBottom: '2px' }}>{user.name}</div>
                     </div>
 
-                    {/* Stats row */}
-                    <div style={{
-                        display: 'flex',
-                        background: 'rgba(19, 17, 28, 0.45)',
-                        backdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(255, 255, 255, 0.05)',
-                        borderRadius: '16px',
-                        overflow: 'hidden',
-                        padding: '12px 0'
-                    }}>
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '8px' }}>
-                            <Users size={20} color="#ff7b5a" style={{ marginBottom: '8px' }} />
-                            <div style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', marginBottom: '4px', lineHeight: 1.1 }}>
-                                {votesRemaining}/{votesTotal}
-                            </div>
-                            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
-                                Votes Remain
-                            </div>
-                        </div>
+                    <div style={{ textAlign: 'center', color: 'rgba(255,255,255,0.55)', fontSize: '13px' }}>Member since {memberSince}</div>
 
-                        <div style={{ width: '1px', backgroundColor: 'rgba(255,255,255,0.08)', alignSelf: 'stretch' }} />
-
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '8px' }}>
-                            <Trophy size={20} color="#fbbf24" style={{ marginBottom: '8px' }} />
-                            <div style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', marginBottom: '4px', lineHeight: 1.1 }}>
-                                {votesCast}
-                            </div>
-                            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
-                                Votes Casted
-                            </div>
-                        </div>
-
-                        <div style={{ width: '1px', backgroundColor: 'rgba(255,255,255,0.08)', alignSelf: 'stretch' }} />
-
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '8px' }}>
-                            <Calendar size={20} color="#4ade80" style={{ marginBottom: '8px' }} />
-                            <div style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', marginBottom: '4px', lineHeight: 1.1 }}>
-                                {memberSince}
-                            </div>
-                            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
-                                Member Since
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Fighter Plan card */}
-                    <div style={{ background: 'linear-gradient(135deg, rgba(248,195,143,0.06) 0%, rgba(231,66,27,0.1) 100%)', border: '1px solid rgba(231,66,27,0.2)', borderRadius: '16px', padding: '20px 20px 16px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
-                            <div>
-                                <div style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff' }}>
-                                    {plan ? `${plan.name} — $${plan.price}/Mo` : 'No Active Plan'}
-                                </div>
-                                {plan && (
-                                    <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', marginTop: '4px' }}>
-                                        Renews monthly · {votesTotal} votes added monthly
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        <div style={{ display: 'flex', gap: '10px' }}>
-                            <button
-                                onClick={() => { haptics.tap(); router.push('/dashboard/subscription'); }}
-                                style={{ flex: 1, padding: '11px', background: 'linear-gradient(135deg, #F8C38F 0%, #E7421B 100%)', color: '#fff', border: 'none', borderRadius: '50px', fontWeight: 700, fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 14px rgba(231,66,27,0.4)' }}
-                            >
-                                Buy extra votes
-                            </button>
-                            <button
-                                onClick={() => { haptics.tap(); router.push('/dashboard/subscription'); }}
-                                style={{ flex: 1, padding: '11px', background: 'transparent', color: 'rgba(255,255,255,0.8)', border: '1.5px solid rgba(255,255,255,0.2)', borderRadius: '50px', fontWeight: 700, fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit' }}
-                            >
-                                Manage plan
-                            </button>
-                        </div>
-                    </div>
+                    {/* Members billed before the change can still cancel */}
+                    {user.plan && (
+                        <a href="/donation#manage" style={{ display: 'block', textAlign: 'center', padding: '13px', border: '1.5px solid rgba(255,255,255,0.2)', borderRadius: '50px', color: '#ffffff', fontWeight: 700, fontSize: '13px' }}>
+                            Manage monthly giving
+                        </a>
+                    )}
 
                     {/* Desktop Logout Button */}
                     <div className="desktop-logout">
@@ -403,14 +325,7 @@ export default function DashboardProfilePage() {
                         flexDirection: 'column',
                     }}>
                         {menuItems.map(({ icon, label, href }, index) => {
-                            let iconColor = 'rgba(255,255,255,0.45)';
-                            if (label === 'My Campaigns') iconColor = '#f97316';
-                            else if (label === 'Activity History') iconColor = '#3b82f6';
-                            else if (label === 'Leaderboard') iconColor = '#fbbf24';
-                            else if (label === 'Submit Video') iconColor = '#ec4899';
-                            else if (label === 'Events & Sponsors') iconColor = '#a78bfa';
-                            else if (label === 'Payment Methods') iconColor = '#10b981';
-                            else if (label === 'Help & Support') iconColor = '#64748b';
+                            const iconColor = '#f97316';
 
                             return (
                                 <div key={label}>

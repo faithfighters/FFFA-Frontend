@@ -192,11 +192,14 @@ export default function DonationContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const content = useSiteContent('donation', DONATION_DEFAULTS);
-  const causeOptions = content.causeOptionsCsv.split(',').map(c => c.trim()).filter(Boolean);
+  const [monthly, setMonthly] = useState(searchParams.get('frequency') === 'monthly');
+  const [manageEmail, setManageEmail] = useState('');
+  const [manageMessage, setManageMessage] = useState(
+    searchParams.get('manage') === 'expired' ? 'That link has expired. Enter your email to get a new one.' : '',
+  );
   const [showCelebration, setShowCelebration] = useState(false);
   const [selected, setSelected] = useState<number | 'custom'>(100);
   const [customAmount, setCustomAmount] = useState('');
-  const [cause, setCause] = useState(causeOptions[0]);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [currentHeroImageIndex, setCurrentHeroImageIndex] = useState(0);
@@ -218,7 +221,7 @@ export default function DonationContent() {
   const handleDonate = async () => {
     setErrorMessage('');
 
-    if (selected === 'custom') {
+    if (!monthly && selected === 'custom') {
       const amount = Number(customAmount);
       if (!amount || amount <= 0) {
         setErrorMessage('Please enter a valid amount.');
@@ -230,7 +233,9 @@ export default function DonationContent() {
     haptics.tap();
 
     try {
-      const body = selected === 'custom' ? { amount: Number(customAmount) } : { amount: selected };
+      const body = monthly
+        ? { frequency: 'monthly' }
+        : { amount: selected === 'custom' ? Number(customAmount) : selected };
       const res = await fetch('/api/stripe/donate-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -246,6 +251,23 @@ export default function DonationContent() {
     } catch (err) {
       setErrorMessage('Network error. Please try again.');
       setLoading(false);
+    }
+  };
+
+  const handleManage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setManageMessage('');
+    try {
+      const res = await fetch('/api/stripe/manage-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: manageEmail }),
+      });
+      setManageMessage(res.ok
+        ? 'If that email has a monthly gift, we have sent a link to manage or cancel it.'
+        : 'We could not send the link. Please check the email and try again.');
+    } catch {
+      setManageMessage('Network error. Please try again.');
     }
   };
 
@@ -296,6 +318,26 @@ export default function DonationContent() {
       <section className={`section ${styles.donateSection}`}>
         <div className="container">
           <div className={styles.donateCard}>
+            <div className={styles.freqToggle} role="group" aria-label="Giving frequency">
+              {[false, true].map((isMonthly) => (
+                <button
+                  key={String(isMonthly)}
+                  type="button"
+                  aria-pressed={monthly === isMonthly}
+                  className={`${styles.freqBtn} ${monthly === isMonthly ? styles.freqBtnActive : ''}`}
+                  onClick={() => { setMonthly(isMonthly); setErrorMessage(''); }}
+                >
+                  {isMonthly ? 'Monthly' : 'One-time'}
+                </button>
+              ))}
+            </div>
+
+            {monthly ? (
+              <p className={styles.monthlyNote}>
+                <b>$9.95</b> per month. Renews automatically. Cancel any time.
+              </p>
+            ) : (
+            <>
             <label className={styles.amountLabel}>{content.amountLabel}</label>
             <div className={styles.amtGrid}>
               {content.amountOptions.map((opt) => (
@@ -333,23 +375,17 @@ export default function DonationContent() {
               </div>
             )}
 
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>Direct my gift to</label>
-              <select className={styles.select} value={cause} onChange={(e) => setCause(e.target.value)}>
-                {causeOptions.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
+            </>
+            )}
 
             <button
               type="button"
               className={styles.donateBtn}
               onClick={handleDonate}
-              disabled={loading || (selected === 'custom' && !customAmount)}
+              disabled={loading || (!monthly && selected === 'custom' && !customAmount)}
             >
               {loading ? 'Loading…' : (
-                <>Donate {donateLabel} <span className={styles.donateBtnArrow}>→</span></>
+                <>{monthly ? 'Give $9.95 / month' : `Donate ${donateLabel}`} <span className={styles.donateBtnArrow}>→</span></>
               )}
             </button>
 
@@ -359,6 +395,21 @@ export default function DonationContent() {
               <span className={styles.secureIcon}>🔒</span>
               <span>{content.secureNoteText}</span>
             </div>
+
+            <form id="manage" className={styles.fieldGroup} onSubmit={handleManage} style={{ marginTop: '24px' }}>
+              <label className={styles.fieldLabel} htmlFor="manage-email">Manage or cancel monthly giving</label>
+              <input
+                id="manage-email"
+                type="email"
+                required
+                className={styles.customInput}
+                placeholder="Email you gave with"
+                value={manageEmail}
+                onChange={(e) => setManageEmail(e.target.value)}
+              />
+              <button type="submit" className={styles.freqBtn} style={{ marginTop: '10px' }}>Email me a link</button>
+              {manageMessage && <p role="status" className={styles.monthlyNote}>{manageMessage}</p>}
+            </form>
           </div>
         </div>
       </section>

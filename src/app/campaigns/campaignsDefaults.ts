@@ -21,7 +21,7 @@ export interface CampaignsPageContent {
 export const CAMPAIGNS_DEFAULTS: CampaignsPageContent = {
     heroEyebrow: 'Campaigns',
     heroTitle: 'Fund a Mission',
-    heroLead: 'Choose a cause close to your heart. Track its progress. See exactly where your giving goes.',
+    heroLead: 'Choose a cause close to your heart. Your gift helps families and communities in need.',
     missionBtnLabel: 'Support this mission',
     campaigns: [
         { title: 'Bills Paid', videoUrl: 'https://faithfightersamerica.com/video8.mp4', image: '/images/img-01.jpg', desc: 'A family caught up on overdue utilities and kept the power on.' },

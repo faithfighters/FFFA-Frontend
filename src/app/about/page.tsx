@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HeartHandshake } from 'lucide-react';
 import Newsletter from '@/components/frontend/Newsletter';
-import { useAuth } from '@/context/AuthContext';
 import { useSiteContent } from '@/hooks/useSiteContent';
 import { ABOUT_DEFAULTS } from './aboutContent';
 import styles from './page.module.css';
@@ -23,7 +22,6 @@ const MOBILE_HERO_IMAGES = [
 ];
 
 export default function AboutPage() {
-    const { user } = useAuth();
     const content = useSiteContent('about', ABOUT_DEFAULTS);
     const [currentHeroImageIndex, setCurrentHeroImageIndex] = useState(0);
 
@@ -177,8 +175,8 @@ export default function AboutPage() {
                         <p className={styles.impactTagline}>{content.impactTagline}</p>
                     </div>
                     <div className={styles.ctaRow}>
-                        <Link href={user ? '/dashboard' : '/register?intent=donate'} className="btn btn--primary">
-                            {user ? 'Go to Dashboard' : content.joinMissionLabel}
+                        <Link href="/donation" className="btn btn--primary">
+                            Give Today
                         </Link>
                         <Link href="/volunteer" className="btn btn--outline">
                             {content.volunteerBtnLabel}

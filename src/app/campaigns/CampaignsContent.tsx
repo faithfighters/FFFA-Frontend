@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Newsletter from '@/components/frontend/Newsletter';
-import { useAuth } from '@/context/AuthContext';
 import { useSiteContent } from '@/hooks/useSiteContent';
 import { CAMPAIGNS_DEFAULTS } from './campaignsDefaults';
 import styles from './page.module.css';
@@ -25,9 +24,8 @@ export default function CampaignsContent() {
     const [currentHeroImageIndex, setCurrentHeroImageIndex] = useState(0);
     const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
     const [playingInline, setPlayingInline] = useState<string | null>(null);
-    const { user } = useAuth();
     const content = useSiteContent('campaigns', CAMPAIGNS_DEFAULTS);
-    const missionHref = user ? '/dashboard/campaigns' : '/login';
+    const missionHref = '/donation';
 
     useEffect(() => {
         const timer = setInterval(() => {
